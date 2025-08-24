@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<link rel="icon" type="image/png" href="icon/logo.png">
+<title>ระบบคำนวณการผ่อนจ่าย (True Money Style)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="tm-app">
+  <h2>ระบบคำนวณการผ่อนจ่าย (True Money Style)</h2>
+
+  <!-- กรอกข้อมูล -->
+  <label>1. ราคาของสินค้าที่จะซื้อ :</label>
+  <input type="number" id="price" placeholder="เช่น 10000">
+
+  <label>2. จำนวนเดือนที่ผ่อน (สูงสุด 5 เดือน):</label>
+  <select id="months">
+    <option value="">-- เลือกจำนวนเดือน --</option>
+    <option value="1">1 เดือน</option>
+    <option value="2">2 เดือน</option>
+    <option value="3">3 เดือน</option>
+    <option value="4">4 เดือน</option>
+    <option value="5">5 เดือน</option>
+  </select>
+
+  <label>3. อัตราดอกเบี้ย (% ต่อเดือน):</label>
+  <input type="number" id="interestRate" placeholder="เช่น 1.5">
+
+  <label>4. เลือกรูปแบบการชำระ :</label>
+  <select id="paymentType">
+    <option value="monthly">รายเดือน</option>
+    <option value="daily">รายวัน</option>
+  </select>
+
+  <!-- ปุ่ม -->
+  <div class="btn-group">
+    <button class="tm-btn" onclick="calculateInstallment()">คำนวณ</button>
+    <button class="tm-btn tm-btn-outline" onclick="resetCalculation()">รีเซ็ตการคำนวณ</button>
+  </div>
+
+  <div class="btn-group">
+    <button class="tm-btn" onclick="checkLimit()">เช็ควงเงินคงเหลือ</button>
+    <button class="tm-btn" onclick="finishPayment()">✅ ผ่อนหมดแล้ว</button>
+    <button class="tm-btn tm-btn-outline" onclick="resetLimit()">รีเซ็ตวงเงิน</button>
+  </div>
+<!-- ปุ่มคู่มือและผู้สร้าง -->
+<div class="btn-group">
+  <a class="tm-btn tm-btn-link" href="PDF/คู่มือการใช้งาน.pdf" target="_blank">
+    <i class="fa-solid fa-book"></i> คู่มือการใช้งาน
+  </a>
+  <a class="tm-btn tm-btn-link" href="PDF/Grey Orange Simple Modern Resume Administrative Staff Document A4.pdf" target="_blank">
+    <i class="fa-regular fa-circle-user"></i> ผู้สร้าง
+  </a>
+</div>
+
+  <!-- แสดงผล -->
+  <div class="result" id="result"></div>
+</div>
+
+<!-- Popup Loading -->
+<div id="popup-loading" class="popup">
+  <div class="popup-content">
+    <div class="loader"></div>
+    <p>กำลังคำนวณ...</p>
+  </div>
+</div>
+
+<!-- Popup Result -->
+<div id="popup-result" class="popup">
+  <div class="popup-content">
+    <h3>ผลการคำนวณ</h3>
+    <p id="calc-result"></p>
+    <button onclick="closePopup('popup-result')">เสร็จสิ้น</button>
+  </div>
+</div>
+
+<!-- Popup Limit -->
+<div id="popup-limit" class="popup">
+  <div class="popup-content">
+    <p id="limit-text"></p>
+    <button onclick="closePopup('popup-limit')">ปิด</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,292 @@
+/* ===== True Money Style – Glassy Minimal ===== */
+
+/* ฟอนต์สวย ๆ (มี fallback) */
+@import url('https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap');
+
+:root{
+  --bg: #0f172a;            /* พื้นหลังเข้มน้ำเงินอมม่วง */
+  --card: rgba(255,255,255,0.07);
+  --card-border: rgba(255,255,255,0.12);
+  --accent: #ff6b00;        /* โทนส้มแบบ TrueMoney */
+  --accent-2: #ff9f1c;      /* ส้มอ่อน ไล่เฉด */
+  --text: #e8edf7;
+  --muted: #a9b2c7;
+  --glass: rgba(255,255,255,0.06);
+  --shadow: 0 10px 30px rgba(0,0,0,0.35);
+  --radius: 18px;
+  --radius-sm: 14px;
+}
+
+/* พื้นหลังไล่สี + แสงกริดเบา ๆ */
+*{ box-sizing: border-box; }
+html,body{ height:100%; }
+body{
+  margin:0;
+  font-family: 'Prompt', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(1200px 600px at 10% -10%, #3b82f680 0%, transparent 60%),
+    radial-gradient(900px 500px at 110% 10%, #ec489980 0%, transparent 60%),
+    linear-gradient(135deg, #0b1022 0%, #141b34 100%);
+  display:grid;
+  place-items:center;
+  padding: 24px;
+}
+
+/* คอนเทนเนอร์แอป */
+.tm-app{
+  width:min(680px, 94vw);
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: clamp(18px, 4vw, 28px);
+  position: relative;
+  overflow: hidden;
+}
+
+/* แถบไฮไลต์ส้มด้านบน */
+.tm-app::before{
+  content:"";
+  position:absolute;
+  inset:0 0 auto 0;
+  height:6px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
+
+/* หัวเรื่อง */
+.tm-app h2{
+  font-size: clamp(20px, 2.6vw, 28px);
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  margin: 6px 0 18px 0;
+  background: linear-gradient(90deg, #fff, #e7edf8 60%, #cfd8ea);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ฟอร์มแบบกึ่ง-กริด */
+.tm-app label{
+  display:block;
+  font-size: 14px;
+  color: var(--muted);
+  margin: 14px 0 8px;
+}
+
+.tm-app input[type="number"],
+.tm-app select{
+  width:100%;
+  appearance: none;
+  border: 1px solid transparent;
+  outline: none;
+  padding: 14px 14px;
+  border-radius: var(--radius-sm);
+  background:
+    linear-gradient(var(--glass), var(--glass)) padding-box,
+    linear-gradient(135deg, rgba(255,255,255,0.12), rgba(255,255,255,0.02)) border-box;
+  color: var(--text);
+  font-size: 16px;
+  transition: border-color .2s ease, box-shadow .2s ease, transform .05s ease;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
+}
+
+/* โฟกัสสวย ๆ */
+.tm-app input[type="number"]:focus,
+.tm-app select:focus{
+  border-color: transparent;
+  box-shadow:
+    0 0 0 3px rgba(255,107,0,0.25),
+    inset 0 1px 0 rgba(255,255,255,0.09);
+  transform: translateY(-1px);
+}
+
+/* ลบลูกศร number บางเบราว์เซอร์ */
+.tm-app input[type="number"]::-webkit-outer-spin-button,
+.tm-app input[type="number"]::-webkit-inner-spin-button{
+  -webkit-appearance: none; margin: 0;
+}
+.tm-app input[type="number"]{ -moz-appearance: textfield; }
+
+/* ปุ่ม (เผื่ออนาคตมีปุ่มคำนวณ/รีเซ็ต) */
+.tm-btn{
+  margin-top: 18px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  color:#0b1022;
+  font-weight:700;
+  border:none;
+  cursor:pointer;
+  transition: transform .08s ease, filter .2s ease, box-shadow .2s ease;
+  box-shadow: 0 8px 20px rgba(255,107,0,0.35);
+}
+.tm-btn:hover{ filter: brightness(1.05); }
+.tm-btn:active{ transform: translateY(1px) scale(.99); }
+
+/* กลุ่มปุ่ม */
+.btn-group{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+/* ปุ่มโครงร่าง (Outline Button) */
+.tm-btn-outline{
+  background: transparent;
+  border: 2px solid var(--accent);
+  color: var(--accent);
+  box-shadow:none;
+}
+.tm-btn-outline:hover{
+  background: rgba(255,107,0,0.1);
+}
+
+
+/* เส้นคั่นเบา ๆ */
+.hr{
+  height:1px; width:100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+  margin: 18px 0;
+  border:0;
+}
+
+/* กล่องผลลัพธ์ (ถ้ามี) */
+.result{
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  background: rgba(255,255,255,0.04);
+  border: 1px dashed rgba(255,255,255,0.14);
+  color: #eaf1ff;
+  font-size: 15px;
+}
+
+/* ทูลทิป/คำแนะนำเล็ก ๆ */
+.hint{
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-top: 8px;
+}
+/* กำหนดสีของ select และ option */
+select {
+  color: #000; /* ทำให้ข้อความใน select เป็นสีดำ */
+  background-color: #fff; /* พื้นหลังเป็นสีขาว เพื่อให้เห็นข้อความชัด */
+  
+}
+
+select option {
+  color: #000; /* ทำให้ข้อความในตัวเลือกเป็นสีดำ */
+  background-color: #fff; /* พื้นหลังของ option */
+}
+
+/* โหมดสว่างอัตโนมัติ (ถ้าระบบผู้ใช้เป็น Light) */
+@media (prefers-color-scheme: light){
+  :root{
+    --bg: #f5f7fb;
+    --card: rgba(255,255,255,0.9);
+    --card-border: rgba(10,20,60,0.08);
+    --text: #0f172a;
+    --muted: #56607a;
+    --glass: rgba(255,255,255,0.7);
+    --shadow: 0 10px 30px rgba(15,23,42,0.15);
+  }
+  body{
+    background:
+      radial-gradient(1200px 600px at -10% -20%, #c7d2fe66 0%, transparent 60%),
+      radial-gradient(900px 500px at 120% 10%, #fecdd366 0%, transparent 60%),
+      linear-gradient(135deg, #eef2ff 0%, #f5f7fb 100%);
+  }
+  .tm-app::before{ opacity: 0.9; }
+  .tm-app input[type="number"],
+  .tm-app select{ color:#111827; }
+  .result{ color:#111827; }
+}
+
+/* ตอบสนองจอเล็ก */
+@media (max-width: 420px){
+  .tm-app{ padding: 16px; }
+  .tm-app h2{ margin-bottom: 12px; }
+}
+
+/* Popup แบบ Fullscreen */
+.popup {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+.popup-content {
+  background: #fff;
+  color: #333;
+  padding: 24px;
+  border-radius: 14px;
+  text-align: center;
+  width: 320px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+.popup-content h3 {
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+.popup button {
+  margin-top: 16px;
+  padding: 10px 16px;
+  background: #ff6b00;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+.popup button:hover {
+  background: #e65a00;
+}
+
+/* Loader นาฬิกาหมุน */
+.loader {
+  border: 6px solid #f3f3f3;
+  border-top: 6px solid #ff6b00;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  margin: auto;
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+/* ปรับ <a> ให้เป็นปุ่ม */
+.tm-btn-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  color: #0b1022;
+  font-weight: 700;
+  text-decoration: none; /* ลบขีดเส้นใต้ */
+  box-shadow: 0 8px 20px rgba(255,107,0,0.35);
+  transition: transform .08s ease, filter .2s ease, box-shadow .2s ease;
+}
+.tm-btn-link:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+.tm-btn-link:active {
+  transform: translateY(1px) scale(.99);
+}
